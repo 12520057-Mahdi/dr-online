@@ -92,7 +92,7 @@ You can also click the **Doctor** / **Patient** buttons on the login page to fil
 
 ## Deployment
 
-The project is deployed on **Vercel**: _add your link here_
+The project is deployed on **Vercel**: https://dr-online-tan.vercel.app
 
 `vercel.json` redirects every route to `index.html`, so refreshing a page like `/studies/3` works. (`public/_redirects` does the same on Netlify.)
 
