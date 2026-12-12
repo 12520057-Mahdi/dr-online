@@ -1,0 +1,139 @@
+/* =====================================================================
+   index.css  —  Global colors (CSS variables), fonts, light/dark mode
+   ---------------------------------------------------------------------
+   Design idea: CALM but ALIVE. Only two brand colors — a deep green
+   and an electric lime accent — on clean neutral backgrounds.
+   The page feels alive through motion (hover lifts, a live dot,
+   a heartbeat line) instead of through many colors.
+
+   App.js puts "light" or "dark" on <body>. Every other CSS file uses
+   var(--name), so changing the theme changes the whole site at once.
+   ===================================================================== */
+
+body.light,
+body {
+  --primary: #0d3b2e;        /* deep green: dark panels, links */
+  --primary-light: #1f6b52;
+  --primary-soft: #dcefe4;
+  --lime: #c8f169;           /* electric lime: main highlight */
+  --bg: #f5f6f0;
+  --surface: #ffffff;
+  --surface-2: #eceee6;
+  --text: #0d1b16;           /* ink */
+  --muted: #5a6560;
+  --border: #e1e4dc;         /* thin card outline */
+  --soft-border: #e1e4dc;
+  --shadow: 0 18px 40px -18px rgba(13, 27, 22, 0.25);  /* hover shadow */
+  --nav-bg: rgba(245, 246, 240, 0.85);
+  --link: #1f6b52;
+  --danger: #c62a1d;
+  --danger-soft: #ffe3df;
+
+  /* fonts */
+  --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --body: "Figtree", -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius: 20px;
+
+  /* width of the page content. In rem, so it grows on big screens too */
+  --page: 84rem;
+}
+
+body.dark {
+  --primary: #c8f169;
+  --primary-light: #dcf89b;
+  --primary-soft: #1f2b1a;
+  --lime: #c8f169;
+  --bg: #0c1310;
+  --surface: #141d19;
+  --surface-2: #1c2722;
+  --text: #eef3ea;
+  --muted: #9fada6;
+  --border: #26322d;
+  --soft-border: #26322d;
+  --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  --nav-bg: rgba(12, 19, 16, 0.85);
+  --link: #c8f169;
+  --danger: #ff9a8c;
+  --danger-soft: #3a1714;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Big screens ----------
+   Sizes in the CSS use "rem" (relative to this font size). Making the
+   base font bigger on large monitors scales the WHOLE site up, so it
+   does not look like a small phone layout lost in the middle. */
+html {
+  font-size: 16px;
+}
+
+@media only screen and (min-width: 1600px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media only screen and (min-width: 1900px) {
+  html {
+    font-size: 18.5px;
+  }
+}
+
+@media only screen and (min-width: 2400px) {
+  html {
+    font-size: 21px;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Headings use the chunky display font */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+}
+
+/* link color comes from a variable, so classes like .btn can override it */
+a {
+  color: var(--link);
+}
+
+::selection {
+  background: var(--lime);
+  color: #0d1b16;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* Respect users who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
