@@ -1,0 +1,105 @@
+[
+  {
+    "id": 1,
+    "title": "How do you stay motivated to walk every day?",
+    "category": "Cardiology",
+    "authorName": "Hassan M.",
+    "authorRole": "patient",
+    "date": "2026-12-08",
+    "body": "My doctor told me to walk 30 minutes a day for my blood pressure. The first week was fine but now I keep skipping. Any tips?",
+    "replies": [
+      {
+        "id": 1,
+        "authorName": "Karim Haddad",
+        "authorRole": "doctor",
+        "date": "2026-12-08",
+        "text": "Start smaller: two 15-minute walks are as useful as one 30-minute walk. Pick a fixed time, like right after lunch, so it becomes a habit."
+      },
+      {
+        "id": 2,
+        "authorName": "Rana K.",
+        "authorRole": "patient",
+        "date": "2026-12-09",
+        "text": "Walking with a friend helped me a lot. We call each other if one of us wants to skip!"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Is it normal for sugar to be high in the morning?",
+    "category": "Endocrinology",
+    "authorName": "Samir T.",
+    "authorRole": "patient",
+    "date": "2026-12-05",
+    "body": "My fasting sugar is often higher than my readings before dinner. I don't eat at night. Why does this happen?",
+    "replies": [
+      {
+        "id": 1,
+        "authorName": "Lina Saab",
+        "authorRole": "doctor",
+        "date": "2026-12-06",
+        "text": "This is common and is often linked to hormones the body releases early in the morning (the dawn phenomenon). Write down your readings for two weeks and share them with your doctor so they can adjust your plan."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Screen time and headaches",
+    "category": "Neurology",
+    "authorName": "Yara A.",
+    "authorRole": "patient",
+    "date": "2026-12-02",
+    "body": "I study on my laptop for long hours and get headaches almost every evening. Could screens be the reason?",
+    "replies": [
+      {
+        "id": 1,
+        "authorName": "Rami Khalil",
+        "authorRole": "doctor",
+        "date": "2026-12-03",
+        "text": "Long screen sessions can cause eye strain and tension headaches. Try the 20-20-20 rule: every 20 minutes, look at something 20 feet away for 20 seconds. Also drink water and check your posture. If headaches continue, get your eyes checked."
+      },
+      {
+        "id": 2,
+        "authorName": "Omar S.",
+        "authorRole": "patient",
+        "date": "2026-12-04",
+        "text": "Lowering the brightness at night helped me."
+      },
+      {
+        "id": 3,
+        "authorName": "Yara A.",
+        "authorRole": "patient",
+        "date": "2026-12-04",
+        "text": "Thank you both, I will try the 20-20-20 rule this week."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Asthma and winter colds",
+    "category": "Pulmonology",
+    "authorName": "Nour Fares",
+    "authorRole": "doctor",
+    "date": "2026-11-27",
+    "body": "Winter is here. Colds and flu are a common trigger for asthma attacks. Share how you prepare, and ask any questions you have about your action plan.",
+    "replies": []
+  },
+  {
+    "id": 5,
+    "title": "Exam stress and sleep",
+    "category": "Psychiatry",
+    "authorName": "Ali H.",
+    "authorRole": "patient",
+    "date": "2026-11-22",
+    "body": "Finals are coming and I can't sleep well. My mind keeps racing at night. What can I do without taking pills?",
+    "replies": [
+      {
+        "id": 1,
+        "authorName": "Maya Aoun",
+        "authorRole": "doctor",
+        "date": "2026-11-23",
+        "text": "Keep a fixed bedtime, put your phone away 30 minutes before sleep, and try writing tomorrow's to-do list before bed so your mind can let go of it. If the problem lasts more than a few weeks, talk to a professional."
+      }
+    ]
+  }
+]

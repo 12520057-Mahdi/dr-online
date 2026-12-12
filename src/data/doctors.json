@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Karim Haddad",
+    "role": "doctor",
+    "specialty": "Cardiology",
+    "email": "karim@dronline.com",
+    "password": "doctor123",
+    "years": 14,
+    "bio": "Heart specialist focused on preventing heart disease through lifestyle changes and early checkups."
+  },
+  {
+    "id": 2,
+    "name": "Lina Saab",
+    "role": "doctor",
+    "specialty": "Endocrinology",
+    "email": "lina@dronline.com",
+    "password": "doctor123",
+    "years": 9,
+    "bio": "Works with patients living with diabetes and thyroid conditions, with a focus on daily self-care."
+  },
+  {
+    "id": 3,
+    "name": "Rami Khalil",
+    "role": "doctor",
+    "specialty": "Neurology",
+    "email": "rami@dronline.com",
+    "password": "doctor123",
+    "years": 11,
+    "bio": "Treats migraine, epilepsy and memory problems, and enjoys explaining the brain in simple words."
+  },
+  {
+    "id": 4,
+    "name": "Nour Fares",
+    "role": "doctor",
+    "specialty": "Pulmonology",
+    "email": "nour@dronline.com",
+    "password": "doctor123",
+    "years": 7,
+    "bio": "Lung and breathing specialist helping patients manage asthma and chronic lung disease."
+  },
+  {
+    "id": 5,
+    "name": "Maya Aoun",
+    "role": "doctor",
+    "specialty": "Psychiatry",
+    "email": "maya@dronline.com",
+    "password": "doctor123",
+    "years": 12,
+    "bio": "Supports patients with anxiety, depression and sleep problems, and believes talking is the first step."
+  }
+]

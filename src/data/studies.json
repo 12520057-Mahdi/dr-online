@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "title": "Daily Walking and Blood Pressure",
+    "disease": "Hypertension",
+    "category": "Cardiology",
+    "doctorId": 1,
+    "date": "2026-11-28",
+    "readTime": 4,
+    "summary": "Research keeps showing that regular brisk walking helps lower blood pressure in adults with mild hypertension.",
+    "content": [
+      "High blood pressure often has no symptoms, which is why it is called a silent condition. Many recent studies have looked at how simple daily activity affects it.",
+      "The overall finding is consistent: about 30 minutes of brisk walking on most days of the week is linked to a meaningful drop in blood pressure for many adults with mild hypertension.",
+      "Walking does not replace medication when a doctor prescribes it. It works best together with less salt, good sleep and regular checkups.",
+      "If you have heart disease or chest pain, talk to your doctor before starting a new exercise routine."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Continuous Glucose Monitors for Type 2 Diabetes",
+    "disease": "Diabetes",
+    "category": "Endocrinology",
+    "doctorId": 2,
+    "date": "2026-11-20",
+    "readTime": 5,
+    "summary": "Wearable glucose sensors are now being studied in type 2 diabetes, not only type 1, and early results look helpful.",
+    "content": [
+      "A continuous glucose monitor (CGM) is a small sensor worn on the skin that measures sugar levels all day.",
+      "Recent studies suggest that some people with type 2 diabetes who use a CGM improve their average sugar levels, mainly because they can see how food and activity affect them in real time.",
+      "The sensors are still expensive in many countries, and not every patient needs one. Your doctor can tell you if it makes sense in your case.",
+      "Whatever tool you use, the basics stay the same: balanced meals, movement, and taking medication as prescribed."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Sleep Habits and Migraine Attacks",
+    "disease": "Migraine",
+    "category": "Neurology",
+    "doctorId": 3,
+    "date": "2026-11-12",
+    "readTime": 3,
+    "summary": "Irregular sleep is one of the most common migraine triggers, and keeping a steady schedule may reduce attacks.",
+    "content": [
+      "Many people with migraine notice that attacks follow a night of too little or too much sleep.",
+      "Studies on sleep and migraine point to the same advice: going to bed and waking up at the same time every day, including weekends.",
+      "Keeping a simple headache diary (sleep hours, food, stress, attacks) helps you and your doctor find your personal triggers.",
+      "Sudden, very severe headaches are not typical migraine and need urgent medical attention."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Inhaler Technique Matters in Asthma",
+    "disease": "Asthma",
+    "category": "Pulmonology",
+    "doctorId": 4,
+    "date": "2026-10-30",
+    "readTime": 4,
+    "summary": "A large share of asthma patients use their inhaler the wrong way, and fixing the technique improves control.",
+    "content": [
+      "An inhaler only works if the medicine reaches the lungs. Studies regularly find that many patients make at least one mistake when using it.",
+      "Common mistakes include not breathing out first, breathing in too fast or too slow, and not holding the breath afterwards.",
+      "Using a spacer with a metered-dose inhaler can make it much easier to get the right dose.",
+      "Ask your doctor or pharmacist to watch you use your inhaler at your next visit. It takes two minutes and can make a big difference."
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Talking Therapy for Anxiety",
+    "disease": "Anxiety",
+    "category": "Psychiatry",
+    "doctorId": 5,
+    "date": "2026-10-18",
+    "readTime": 5,
+    "summary": "Cognitive behavioral therapy (CBT) remains one of the best-studied treatments for anxiety disorders.",
+    "content": [
+      "Anxiety disorders are among the most common mental health conditions, and they are treatable.",
+      "Cognitive behavioral therapy teaches people to notice anxious thoughts and respond to them differently. It has been studied for decades with good results.",
+      "Online and app-based CBT programs are now being studied too, which may help people who cannot easily reach a therapist.",
+      "If anxiety stops you from living your normal life, reaching out to a professional is a strong first step."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Cholesterol Checks Starting in Young Adults",
+    "disease": "High Cholesterol",
+    "category": "Cardiology",
+    "doctorId": 1,
+    "date": "2026-10-05",
+    "readTime": 3,
+    "summary": "Checking cholesterol earlier in life helps find people at risk of heart disease before problems start.",
+    "content": [
+      "High cholesterol usually causes no symptoms for years, while it slowly affects the arteries.",
+      "Guidelines in many countries recommend a first cholesterol check in young adulthood, earlier if heart disease runs in the family.",
+      "Finding it early means lifestyle changes have more time to work, and medication can be started when needed.",
+      "A simple blood test is all it takes. Ask your doctor when your next check should be."
+    ]
+  }
+]
