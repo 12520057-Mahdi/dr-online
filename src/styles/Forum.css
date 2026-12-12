@@ -1,0 +1,190 @@
+/* =====================================================================
+   Forum.css  —  Topic list and the topic details page
+   ---------------------------------------------------------------------
+   Replies look like chat bubbles. Doctor replies are lime so patients
+   can spot them quickly.
+   ===================================================================== */
+
+.topicCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+}
+
+.topicInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.topicInfo h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.topicMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.answered {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-light);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+body.dark .answered {
+  color: var(--lime);
+}
+
+/* reply counter pill */
+.replyCount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* ---------- Topic details ---------- */
+.question {
+  padding: 32px;
+  border-radius: 28px;
+}
+
+.postHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.postHead .tag {
+  margin-left: auto;
+}
+
+.question h1 {
+  font-size: 2.3rem;
+  font-weight: 800;
+}
+
+.question p {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.repliesTitle {
+  margin: 40px 0 16px;
+  font-size: 1.5rem;
+}
+
+.replies {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.reply {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* the text part looks like a chat bubble */
+.replyBody {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 6px 22px 22px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* Doctor replies stand out so patients can spot them quickly */
+.doctorReply .replyBody {
+  background: var(--primary-soft);
+  border-color: transparent;
+  border-left: 3px solid #1f6b52;
+}
+
+body.dark .doctorReply .replyBody {
+  border-left-color: var(--lime);
+}
+
+.replyHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.replyBody p {
+  margin: 0;
+}
+
+.replyForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.replyForm .btn {
+  align-self: flex-end;
+}
+
+.loginPrompt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface-2);
+  border-color: transparent;
+}
+
+.loginPrompt p {
+  margin: 0;
+  font-weight: 700;
+}
+
+@media only screen and (max-width: 600px) {
+  .topicCard {
+    align-items: flex-start;
+    padding: 16px;
+  }
+  .topicCard > .avatar {
+    display: none;
+  }
+  .question {
+    padding: 22px;
+  }
+  .question h1 {
+    font-size: 1.7rem;
+  }
+  .postHead {
+    flex-wrap: wrap;
+  }
+  .loginPrompt {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
