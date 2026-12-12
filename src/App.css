@@ -1,0 +1,546 @@
+/* =====================================================================
+   App.css  —  Shared building blocks used by many pages
+   (layout, buttons, cards, tags, forms, search bar, filter chips)
+   ---------------------------------------------------------------------
+   Style: clean rounded cards with a thin outline. On hover they lift
+   up a little and get a soft shadow, so the page reacts to the user.
+   ===================================================================== */
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--page) + 48px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding-top: 56px;
+  padding-bottom: 8px;
+}
+
+.narrow {
+  max-width: 52.5rem;
+}
+
+.sectionTitle {
+  font-size: 2.1rem;
+  margin-bottom: 22px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------- Buttons (pill shaped) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+/* hover: the button moves up slightly */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* main button = deep green with white text (lime in dark mode) */
+.btn-primary,
+.btn-light {
+  background: #0d3b2e;
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-light:hover {
+  background: #1f6b52;
+}
+
+body.dark .btn-primary,
+body.dark .btn-light {
+  background: var(--lime);
+  color: #0d1b16;
+}
+
+body.dark .btn-primary:hover,
+body.dark .btn-light:hover {
+  background: #dcf89b;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.btn-outline:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.88rem;
+}
+
+.full {
+  width: 100%;
+}
+
+/* ---------- Cards and grids ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  color: var(--text);
+}
+
+a.card {
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+a.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: transparent;
+}
+
+body.dark a.card:hover {
+  border-color: var(--primary-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18.75rem, 1fr));
+  gap: 24px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Page header (top of inner pages) ----------
+   A big deep-green rounded panel with a soft lime glow in the corner. */
+.pageHeader {
+  position: relative;
+  overflow: hidden;
+  margin: 20px auto 0;
+  max-width: var(--page);
+  width: calc(100% - 48px);
+  padding: 56px 48px 48px;
+  border-radius: 32px;
+  background: #0d3b2e;
+  color: #f5f6f0;
+}
+
+/* decorative soft glow that slowly drifts */
+.pageHeader::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  top: -160px;
+  width: 26.25rem;
+  height: 26.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 241, 105, 0.35), transparent 65%);
+  animation: floaty 8s ease-in-out infinite;
+}
+
+.pageHeader .container {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+}
+
+.pageHeader h1 {
+  font-size: 3.4rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.pageHeader p {
+  font-size: 1.15rem;
+  opacity: 0.85;
+  margin: 0 0 22px;
+  max-width: 37.5rem;
+}
+
+/* on the green header the main button is lime */
+.pageHeader .btn-light,
+.pageHeader .btn-primary {
+  background: var(--lime);
+  color: #0d1b16;
+}
+
+.pageHeader .btn-light:hover,
+.pageHeader .btn-primary:hover {
+  background: #dcf89b;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-14px, 14px) scale(1.06);
+  }
+}
+
+/* ---------- Tags (category) ----------
+   One calm style for every specialty: a light green pill with a dot.
+   (.tag-Cardiology etc. still exist on the elements, so a specialty
+   could get its own look later if needed.) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: #1f6b52;
+  white-space: nowrap;
+}
+
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+body.dark .tag {
+  color: var(--lime);
+}
+
+/* ---------- Doctor / patient badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-doctor {
+  background: #0d3b2e;
+  color: var(--lime);
+}
+
+.badge-patient {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+body.dark .badge-doctor {
+  background: var(--lime);
+  color: #0d1b16;
+}
+
+/* ---------- Avatar ---------- */
+.avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.avatar.doctor { background: #0d3b2e; color: var(--lime); }
+.avatar.patient { background: var(--surface-2); color: var(--text); }
+.avatar.small { width: 2rem; height: 2rem; font-size: 0.72rem; }
+.avatar.medium { width: 2.875rem; height: 2.875rem; font-size: 0.95rem; }
+.avatar.large { width: 5rem; height: 5rem; font-size: 1.6rem; }
+
+body.dark .avatar.doctor { background: var(--lime); color: #0d1b16; }
+
+/* ---------- Toolbar: search + filters ---------- */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.searchBox {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 18px;
+  color: var(--muted);
+  transition: box-shadow 0.2s ease;
+}
+
+.searchBox input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  padding: 13px 0;
+}
+
+.searchBox:focus-within {
+  border-color: var(--text);
+}
+
+.toolbar select {
+  padding: 13px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle input {
+  accent-color: #0d3b2e;
+  width: 18px;
+  height: 18px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--text);
+}
+
+.chip.active {
+  background: #0d3b2e;
+  border-color: #0d3b2e;
+  color: #ffffff;
+}
+
+body.dark .chip.active {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #0d1b16;
+}
+
+.resultCount {
+  margin-bottom: 18px;
+}
+
+/* ---------- Forms ---------- */
+.formCard {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+
+.formCard .btn {
+  align-self: flex-start;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.formCard label,
+.authCard label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.formCard input,
+.formCard select,
+.formCard textarea,
+.authCard input,
+.authCard select,
+.replyForm textarea {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 400;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--text) !important;
+}
+
+.errorBox {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 14px;
+  padding: 10px 14px 10px 32px;
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.errorText {
+  color: var(--danger);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ---------- Empty state / back link ---------- */
+.empty {
+  text-align: center;
+  padding: 50px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--muted);
+  border-radius: var(--radius);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text) !important;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease;
+}
+
+.backLink:hover {
+  border-color: var(--text);
+}
+
+.notFound h1 {
+  font-size: 8rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--primary-light);
+}
+
+/* ---------- Responsive ---------- */
+@media only screen and (max-width: 768px) {
+  .pageHeader {
+    width: calc(100% - 32px);
+    padding: 40px 24px 34px;
+    border-radius: 24px;
+  }
+  .pageHeader::after {
+    width: 8.75rem;
+    height: 8.75rem;
+    right: -50px;
+    top: -50px;
+  }
+  .pageHeader h1 {
+    font-size: 2.4rem;
+  }
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .sectionTitle {
+    font-size: 1.7rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 18px;
+  }
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+}
