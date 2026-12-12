@@ -412,8 +412,15 @@ body.dark .chip.active {
 
 .formRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, 1fr) lets the columns shrink; plain 1fr would let wide inputs push out of the card */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
+}
+
+.formRow input,
+.formRow select {
+  width: 100%;
+  min-width: 0;
 }
 
 .formCard label,
