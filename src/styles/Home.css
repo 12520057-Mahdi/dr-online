@@ -1,0 +1,598 @@
+/* =====================================================================
+   Home.css  —  Hero with floating cards + heartbeat animation,
+   scrolling ticker, number tiles, steps, call to action
+   ===================================================================== */
+
+/* hide anything that sticks out sideways (floating cards, ticker) */
+.home {
+  overflow-x: clip;
+}
+
+/* ---------- Hero panel ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 64px 56px 96px;
+  border-radius: 36px;
+  background: #0d3b2e;
+  color: #f5f6f0;
+}
+
+/* "● 5 doctors answering questions" */
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+/* the dot "breathes" with a growing ring, like a live indicator */
+.liveDot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c8f169;
+}
+
+.liveDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #c8f169;
+  animation: ping 1.6s ease-out infinite;
+}
+
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.heroText h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 22px;
+  animation: riseIn 0.7s ease both;
+}
+
+/* the important words are lime */
+.heroText mark {
+  background: none;
+  color: #c8f169;
+}
+
+.heroText p {
+  font-size: 1.15rem;
+  opacity: 0.85;
+  max-width: 32.5rem;
+  animation: riseIn 0.7s 0.1s ease both;
+}
+
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  animation: riseIn 0.7s 0.2s ease both;
+}
+
+/* on the green hero the main button is lime */
+.hero .btn-primary {
+  background: #c8f169;
+  color: #0d1b16;
+}
+
+.hero .btn-primary:hover {
+  background: #dcf89b;
+}
+
+.hero .btn-outline {
+  color: #f5f6f0;
+  border-color: rgba(245, 246, 240, 0.4);
+}
+
+.hero .btn-outline:hover {
+  background: #f5f6f0;
+  color: #0d1b16;
+}
+
+.avatarRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 10px;
+  margin-top: 30px;
+  font-size: 0.92rem;
+  animation: riseIn 0.7s 0.3s ease both;
+}
+
+/* avatars overlap each other a little */
+.avatarRow .avatar {
+  margin-right: -10px;
+  border: 3px solid #0d3b2e;
+  background: #c8f169;
+  color: #0d1b16;
+}
+
+.avatarRow .avatarText {
+  margin-left: 22px;
+  opacity: 0.85;
+}
+
+.avatarRow .avatarText strong {
+  color: #c8f169;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Floating cards ---------- */
+.heroVisual {
+  position: relative;
+  min-height: 25rem;
+}
+
+.sticker {
+  position: absolute;
+  border-radius: 22px;
+  color: #0d1b16;
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
+  animation: bob 6s ease-in-out infinite;
+}
+
+/* the cards float up and down, each at a different time */
+.stickerStudy {
+  top: 50px;
+  left: 4%;
+  width: 20rem;
+  padding: 22px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.stickerStudy:hover h3 {
+  color: #1f6b52;
+}
+
+/* the card stays white in dark mode, so its tag keeps the light look */
+body.dark .stickerStudy .tag {
+  background: #dcefe4;
+  color: #1f6b52;
+}
+
+.stickerStudy h3 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.stickerLabel {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1f6b52;
+}
+
+.readLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+/* small "glass" cards: see-through white with a blur behind */
+.stickerVerified,
+.stickerReplies {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f5f6f0;
+}
+
+.stickerVerified {
+  top: 0;
+  right: 0;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  animation-delay: -2s;
+}
+
+.stickerVerified svg,
+.stickerReplies svg {
+  color: #c8f169;
+}
+
+.stickerReplies {
+  right: 6%;
+  bottom: 10px;
+  gap: 12px;
+  padding: 16px 22px;
+  animation-delay: -4s;
+}
+
+.stickerReplies svg {
+  font-size: 30px;
+}
+
+.stickerReplies strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.stickerReplies span {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ---------- Animated heartbeat line at the bottom of the hero ---------- */
+.heartbeat {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 100%;
+  height: 5.625rem;
+  pointer-events: none;
+}
+
+.heartbeat path {
+  fill: none;
+  stroke: #c8f169;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+  /* dash trick: the line "draws" from left to right */
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: draw 4s linear infinite;
+}
+
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1500;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Ticker (sideways scrolling words) ---------- */
+.ticker {
+  overflow: hidden;
+  margin: 40px 0 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  /* fade the words out at both edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+/* pause when the user hovers */
+.ticker:hover .tickerTrack {
+  animation-play-state: paused;
+}
+
+.tickerTrack span {
+  padding: 16px 22px;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* the track holds the list twice, so moving it by half loops perfectly */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Number tiles ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.statTile {
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.statTile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+/* the first tile is the highlighted one */
+.statTile:first-child {
+  background: #0d3b2e;
+  border-color: #0d3b2e;
+  color: #f5f6f0;
+}
+
+.statTile:first-child strong {
+  color: #c8f169;
+}
+
+.statTile strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.statTile span {
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.75;
+}
+
+/* ---------- Steps ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.step {
+  position: relative;
+  padding: 28px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.step h3 {
+  font-size: 1.4rem;
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #0d3b2e;
+  color: #c8f169;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* ---------- Section heading with a link on the right ---------- */
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.sectionHead .sectionTitle {
+  margin: 0;
+}
+
+.seeAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text) !important;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.seeAll:hover {
+  border-color: var(--text);
+}
+
+/* ---------- Call to action ---------- */
+.ctaBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  padding: 44px 48px;
+  border-radius: 32px;
+  background: #0d3b2e;
+  color: #f5f6f0;
+}
+
+/* soft lime glow in the corner */
+.ctaBox::after {
+  content: "";
+  position: absolute;
+  left: -100px;
+  bottom: -200px;
+  width: 25rem;
+  height: 25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 241, 105, 0.3), transparent 65%);
+}
+
+.ctaBox > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ctaBox h2 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.ctaBox p {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.ctaBox .btn-primary {
+  background: #c8f169;
+  color: #0d1b16;
+}
+
+.ctaBox .btn-primary:hover {
+  background: #dcf89b;
+}
+
+/* ---------- Responsive ---------- */
+@media only screen and (max-width: 1050px) {
+  .heroText h1 {
+    font-size: 3.2rem;
+  }
+  .stickerStudy {
+    width: 17.5rem;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 48px 32px 90px;
+  }
+  /* stickers stop floating around and line up under the text */
+  .heroVisual {
+    min-height: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .sticker {
+    position: static;
+  }
+  .stickerStudy {
+    width: 100%;
+    max-width: 23.75rem;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .hero {
+    padding: 36px 22px 84px;
+    border-radius: 26px;
+  }
+  .heroText h1 {
+    font-size: 2.5rem;
+  }
+  .avatarRow .avatarText {
+    font-size: 0.82rem;
+    /* on small phones the text goes on its own line under the avatars */
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .tickerTrack span {
+    font-size: 1.15rem;
+    padding: 10px 16px;
+  }
+  .statTile {
+    padding: 20px;
+  }
+  .statTile strong {
+    font-size: 2.6rem;
+  }
+  .ctaBox {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 24px;
+  }
+  .ctaBox h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Latest studies: "auto-fit" stretches the 3 cards to fill the row
+   (auto-fill would leave an empty 4th column on wide screens) */
+.gridFit {
+  grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+}

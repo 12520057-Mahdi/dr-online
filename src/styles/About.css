@@ -1,0 +1,113 @@
+/* =====================================================================
+   About.css  —  Mission text, values, doctors grid, developer card
+   ===================================================================== */
+
+.aboutIntro {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.aboutIntro p {
+  font-size: 1.12rem;
+}
+
+.values {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* each value is a small card */
+.value {
+  display: flex;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.value:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.value h3 {
+  margin-bottom: 2px;
+  font-size: 1.15rem;
+}
+
+.value p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.valueIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  background: #0d3b2e;
+  color: #c8f169;
+}
+
+.doctorCard {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.doctorCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.doctorCard h3 {
+  margin: 10px 0 2px;
+  font-size: 1.3rem;
+}
+
+.doctorCard p {
+  margin: 4px 0 0;
+}
+
+.developer {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  background: #0d3b2e;
+  border-color: #0d3b2e;
+  color: #f5f6f0;
+}
+
+.developer h3 {
+  font-size: 1.5rem;
+}
+
+.developer .muted {
+  color: #c9dbd2;
+}
+
+.developer p {
+  margin: 0;
+}
+
+@media only screen and (max-width: 768px) {
+  .aboutIntro {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .developer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
