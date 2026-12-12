@@ -1,0 +1,181 @@
+/* =====================================================================
+   Studies.css  —  Study cards (list) and the study details page
+   ===================================================================== */
+
+.studyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.studyCard h3 {
+  margin: 6px 0 0;
+  font-size: 1.35rem;
+}
+
+.studyCard > p {
+  flex: 1;
+  margin: 0;
+}
+
+.cardTop,
+.cardBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.cardBottom {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ---------- Details page ---------- */
+.detailsLayout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  align-items: start;
+}
+
+.article {
+  padding: 44px;
+  border-radius: 28px;
+}
+
+.article h1 {
+  font-size: 2.9rem;
+  font-weight: 800;
+  margin-top: 18px;
+}
+
+.article p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.lead {
+  font-size: 1.3rem !important;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.55 !important;
+}
+
+/* disease + date shown as little pills */
+.articleMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 22px;
+  font-size: 0.88rem;
+}
+
+.articleMeta > * {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.note {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-left: 3px solid #1f6b52;
+  border-radius: 0 14px 14px 0;
+  background: var(--primary-soft);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+body.dark .note {
+  border-left-color: var(--lime);
+}
+
+.article .note,
+.note p {
+  font-size: 0.95rem;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 6.25rem;
+}
+
+.authorBox,
+.askBox {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.authorBox h3 {
+  margin: 8px 0 2px;
+  font-size: 1.3rem;
+}
+
+/* "Have a question?" box in deep green */
+.askBox {
+  background: #0d3b2e;
+  color: #f5f6f0;
+  border-color: #0d3b2e;
+}
+
+.askBox .muted {
+  color: #c9dbd2;
+}
+
+.askBox svg {
+  color: #c8f169;
+  font-size: 36px;
+}
+
+/* the green button would vanish on the green box, so use lime */
+.askBox .btn-primary {
+  background: #c8f169;
+  color: #0d1b16;
+}
+
+.askBox .btn-primary:hover {
+  background: #dcf89b;
+}
+
+.askBox h3 {
+  font-size: 1.2rem;
+  margin: 4px 0 0;
+}
+
+@media only screen and (max-width: 900px) {
+  .detailsLayout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .article {
+    padding: 22px;
+    border-radius: 22px;
+  }
+  .article h1 {
+    font-size: 2rem;
+  }
+  .article p {
+    font-size: 1.02rem;
+  }
+}
